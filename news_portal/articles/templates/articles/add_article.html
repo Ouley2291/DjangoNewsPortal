@@ -1,0 +1,50 @@
+{% extends 'core/layout.html' %}
+
+{% block title %} Create Article {% endblock %}
+
+{% block body %}
+    {{ form.media }}
+    <div class="w-1/2 p-6 my-6 mx-auto bg-gray-100 rounded-xl">
+        <h1 class="mb-6 text-3xl font-semibold">Create Article</h1>
+        <form action="{% url 'articles:add_article' %}" method="post" enctype="multipart/form-data" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label class="block font-semibold mb-1">Arctile Title</label>
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Article Subtitle</label>
+                {{ form.subtitle }}
+                {{ form.subtitle.errors }}
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Article Category</label>
+                {{ form.category }}
+                {{ form.category.errors }}
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Article Thumbnail</label>
+                {{ form.thumbnail }}
+                {{ form.thumbnail.errors }}
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Article Content</label>
+                {{ form.content }}
+                {{ form.content.errors }}
+            </div>
+            <button class="mx-1 px-6 py-3 font-bold text-white rounded-xl bg-pink-500 hover:bg-pink-700">Create</button>
+        </form>
+        {% if form.non_field_errors %}
+            <div class="p-4 bg-red-100 text-red-700 rounded-xl">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+    </div>
+
+{% endblock %}

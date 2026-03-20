@@ -1,0 +1,32 @@
+{% extends 'core/layout.html' %}
+
+{% block title %} Log in {% endblock %}
+
+{% block body %}
+    <div class="w-1/2 p-6 my-6 mx-auto bg-gray-100 rounded-xl">
+        <h1 class="mb-6 text-3xl font-semibold">Log in</h1>
+        <form action="{% url 'accounts:login_view' %}" method="post" class="space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label class="block font-semibold mb-1">Username</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <div>
+                <label class="block font-semibold mb-1">Password</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <button class="mx-1 px-6 py-3 font-bold text-white rounded-xl bg-pink-500 hover:bg-pink-700">Submit</button>
+        </form>
+        {% if form.non_field_errors %}
+            <div class="p-4 bg-red-100 text-red-700 rounded-xl">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+    </div>
+
+{% endblock %}

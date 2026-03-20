@@ -1,0 +1,51 @@
+{% extends 'core/layout.html' %}
+
+{% block title %} News {% endblock %}
+
+{% block body %}
+    <h1 class="p-6 text-5xl font-bold">{{ article.title }}</h1>
+    <p class="px-6"><strong>Published: </strong>{{ article.created_at }} | <strong>Author: </strong>{{ article.creator }}</p>
+    <div class="bg-gray-100 m-3 p-6 rounded-xl grid grid-cols-4 gap-6">
+        <div class="col-span-3">
+            <img src="{{ article.thumbnail.url }}" class="w-full mb-2 rounded-xl">
+            <h2 class="py-4 text-3xl font-semibold">{{ article.subtitle }}</h2>
+            <p class="prose py-4 text-xl">{{ article.content|safe }}</p>
+            <div>
+                <h1 class="py-6 text-4xl font-semibold border-b">Comments</h1>
+                {% if user.is_authenticated %}
+                    <form action="{% url 'articles:comment_view' article.id %}" method="post" class="mt-6">
+                        {% csrf_token %}
+                        {{ form.content }}
+                        <div class="mb-3 flex justify-end">
+                            <button type="submit" class="px-6 py-2 bg-indigo-500 text-white font-semibold rounded-xl hover:bg-indigo-700 transition">Comment </button>
+                        </div>
+                    </form>
+                    <hr class="mb-3 col-span-full mt-5 border-t-2 border-black rounded-xl">
+                {% endif %}
+                {% for comment in comments %}
+                    <div class="mb-3 p-6 bg-white rounded-xl">
+                        <h1 class="mb-2"><strong>@{{ comment.author }}</strong> | {{ comment.created_at}}</h1>
+                        <p>{{ comment.content }}</p>
+                    </div>
+                {% empty %}
+                    {% if user.is_authenticated %}
+                        <h1>No comments, be the first one to comment on this article. </h1>
+                    {% else %}
+                        <h1>No comments, Log in to comment on this arcitle. </h1>
+                    {% endif %}
+
+                {% endfor %}
+            </div>
+        </div>
+        <div class="px-6 col-span-1">
+            {% for article in top_articles %}
+                <a href="{% url 'articles:article_page' article.id %}" class="col-span-1">
+                    <img src="{{ article.thumbnail.url }}" class="w-full h-40 object-cover mb-6 rounded-xl">
+                    <h1 class="mb-4 text-xl border-b"><strong>{{ article.title }}</strong></h1>            
+                </a>
+            {% empty %}
+                <p>Sorry, no articles. </p>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock %}

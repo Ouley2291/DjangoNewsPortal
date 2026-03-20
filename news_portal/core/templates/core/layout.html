@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+    <title>{% block title %}{% endblock %} | Portal24 </title>
+</head>
+<body>
+    <nav class="p-6 flex border-b justify-between">
+        <a href="{% url 'core:index' %}"><h1 class="text-2xl font-bold">Portal24</h1></a>
+        <div class="flex items-center gap-x-5">
+            {% if user.is_authenticated %}
+                <div class="flex items-center gap-3 bg-gray-100 px-6 py-3 rounded-xl">
+                    <span class="text-sm text-gray-600">Logged in as</span>
+                    <span class="font-semibold text-gray-900">{{ user.username }}</span>
+                </div>
+            {% endif %}
+            <a href="{% url 'articles:browse'%}" class="mx-1 px-6 py-3 font-bold text-white rounded-xl bg-amber-500 hover:bg-amber-700">browse</a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'accounts:logout_view'%}" class="mx-1 px-6 py-3 font-bold text-white rounded-xl bg-pink-500 hover:bg-pink-700">Log out</a>
+                {% if user.is_staff %} 
+                    <a href="{% url 'articles:add_article'%}" class="mx-1 px-6 py-3 font-bold text-white rounded-xl bg-pink-500 hover:bg-pink-700">Create Article</a>
+                {% endif %} 
+            {% else %}
+                <a href="{% url 'accounts:sign_up'%}" class="mx-1 px-6 py-3 font-bold text-white rounded-xl bg-pink-500 hover:bg-pink-700">Sign in</a>
+                <a href="{% url 'accounts:login_view'%}" class="mx-1 px-6 py-3 font-bold text-white rounded-xl bg-indigo-500 hover:bg-indigo-700">Log in</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="flex justify-between overflow-x-auto mb-8 px-4 py-2 border-b">
+        <a href="{% url 'articles:browse' %}" class="px-4 py-2 bg-gray-100 rounded-xl hover:bg-gray-200 whitespace-nowrap">
+                All
+        </a>
+        {% for category in categories %}
+            <a href="{% url 'articles:category_articles' category.id %}" class="px-4 py-2 bg-gray-100 rounded-xl hover:bg-gray-200 whitespace-nowrap">
+                {{ category.name }}
+            </a>
+        {% endfor %}
+
+    </div>
+    {% block body %}
+
+    {% endblock %}
+    <footer class="p-6 font-bold text-white bg-gray-800">
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Adipisci autem corporis asperiores consequuntur, magni maiores, quis veniam aut facere at distinctio quam cum suscipit sed soluta modi unde tempore accusantium.</p>
+    </footer>
+</body>
+</html>
